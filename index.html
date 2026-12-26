@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>APEX Detailing: автодетейлінг у Львові, розрахунок вартості</title>
+<meta name="description" content="Дізнайтесь вартість детейлінгу у Львові за 1 хвилину.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F2;--card:#fff;--line:#E4E4E0;--ink:#141414;--mute:#666660;--acc:#0F5C4A;--tint:#EDF4F2}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.logo,.price{font-family:Unbounded,system-ui,sans-serif;font-weight:500;line-height:1.25}
+h1{font-size:clamp(1.7rem,4.6vw,3.2rem);max-width:19ch}
+h2{font-size:clamp(1.3rem,3vw,1.9rem);margin-bottom:20px}
+h3{font-size:1rem}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+section{padding:40px 0;scroll-margin-top:12px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.logo{font-size:1.2rem;font-weight:600;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;font:700 .95rem Manrope,sans-serif;padding:13px 20px;border-radius:8px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;text-align:center}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.bar{height:5px;background:var(--line);margin:8px 0 22px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+fieldset{border:0;padding:0;min-width:0}
+fieldset.on{animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(14px)}}
+legend{font:500 1.15rem Unbounded,sans-serif;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opt:has(:checked){border-color:var(--acc);background:var(--tint);box-shadow:inset 0 0 0 1px var(--acc)}
+.opt:has(:focus-visible){outline:3px solid var(--acc)}
+.opt input{accent-color:var(--acc);width:18px;height:18px;margin-top:3px;flex:none}
+.opt b{display:block}
+.opt small{display:block;color:var(--mute);font-size:.88rem}
+.tag{background:var(--acc);color:#fff;border-radius:4px;padding:1px 7px;font-size:.75rem;margin-left:8px}
+nav.steps{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+aside{position:sticky;top:16px}
+.price{font-size:1.45rem;color:var(--acc);margin:10px 0 2px}
+aside ul{list-style:none;padding:0;margin-top:14px}
+aside li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:.9rem}
+#toggle{display:none}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:clamp(.72rem,2.6vw,.95rem)}
+th,td{border:1px solid var(--line);padding:10px 6px;text-align:center}
+th:first-child{text-align:left}
+.scroll{overflow-x:auto}
+ol.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0;list-style-position:inside}
+ol.how li{border-top:2px solid var(--ink);padding-top:12px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.9rem}
+dialog{margin:auto;width:min(480px,calc(100% - 24px));max-height:92dvh;border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--ink)}
+dialog::backdrop{background:#1418}
+.f{display:block;margin-top:12px;font-weight:600}
+.f input{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.err{color:#a32020;font-size:.85rem;min-height:1.3em}
+pre{white-space:pre-wrap;font:.85rem/1.6 Manrope,sans-serif;background:var(--bg);padding:12px;border-radius:8px;margin-top:8px}
+@media(max-width:860px){
+.grid{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:5;border-radius:14px 14px 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-height:70dvh;overflow:auto;box-shadow:0 -4px 20px #0002;transition:transform .25s}
+aside.off{transform:translateY(110%);visibility:hidden}
+aside h3{font-size:.8rem}.price{font-size:1.15rem;margin:0}
+aside ul{display:none}aside.open ul{display:block}
+#toggle{display:block;position:absolute;right:12px;top:12px;padding:8px 12px}
+ol.how{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">APEX</a><a class="btn" href="#calc">Розрахувати вартість</a></div></header>
+<main id="top" class="wrap">
+<section>
+<h1>Дізнайтесь точну вартість детейлінгу за 1 хвилину</h1>
+<p class="mute">Чотири запитання про ваше авто, і ви побачите ціну та час роботи. Студія у Львові.</p>
+<div class="row"><a class="btn pri" href="#calc">Пройти розрахунок</a><a class="btn" href="#packs">Переглянути пакети</a></div>
+</section>
+
+<section id="calc" aria-label="Конфігуратор послуг">
+<div class="grid">
+<form class="box" id="wizard">
+<p id="count" aria-live="polite"></p>
+<div class="bar" id="prog" role="progressbar" aria-label="Прогрес" aria-valuemin="1" aria-valuemax="4"><i></i></div>
+<div id="steps"></div>
+<nav class="steps"><button type="button" class="btn" id="back">Назад</button><button type="button" class="btn pri" id="next">Далі</button></nav>
+</form>
+<aside class="box" id="sum">
+<h3>Ваш розрахунок</h3>
+<p class="price" id="price" aria-live="polite"></p>
+<p class="mute" id="time"></p>
+<button type="button" class="btn" id="toggle" aria-expanded="false">Деталі</button>
+<ul id="list"></ul>
+</aside>
+</div>
+</section>
+
+<section id="packs">
+<h2>Порівняння пакетів</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Що входить</th><th scope="col">Швидкий догляд</th><th scope="col">Комплекс + захист</th><th scope="col">Преміум кераміка</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<p class="mute">Базові ціни для седана в доглянутому стані.</p>
+</section>
+
+<section>
+<h2>Як ми працюємо</h2>
+<ol class="how">
+<li><b>Огляд</b><br>Оцінюємо стан авто й погоджуємо фінальну ціну.</li>
+<li><b>Робота з фотозвітом</b><br>Надсилаємо фото ключових етапів.</li>
+<li><b>Видача</b><br>Разом перевіряємо результат і радимо, як доглядати.</li>
+</ol>
+</section>
+</main>
+<footer><div class="wrap">APEX Detailing, Львів. Демонстраційний проєкт: заявки нікуди не надсилаються, ціни умовні.</div></footer>
+
+<dialog id="modal" aria-labelledby="mt">
+<form id="book" novalidate>
+<h3 id="mt">Запис на детейлінг</h3>
+<label class="f">Ім’я<input name="nm" autocomplete="name" aria-describedby="e-nm"></label><p class="err" id="e-nm" role="alert"></p>
+<label class="f">Телефон або Telegram<input name="ct" placeholder="+380671234567 або @username" aria-describedby="e-ct"></label><p class="err" id="e-ct" role="alert"></p>
+<label class="f">Зручний день<input type="date" name="dt" aria-describedby="e-dt"></label><p class="err" id="e-dt" role="alert"></p>
+<pre id="receipt"></pre>
+<div class="row"><button class="btn pri">Надіслати заявку</button><button type="button" class="btn" id="copy">Скопіювати розрахунок</button><button type="button" class="btn" data-close>Закрити</button></div>
+<p id="status" role="status"></p>
+</form>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+// [назва, множник / ціна / відсоток, опис, години]
+const D={
+car:{t:'Клас автомобіля',v:[['Седан / хетчбек',1,'×1.0'],['Кросовер / універсал',1.2,'×1.2'],['Позашляховик / бус',1.4,'×1.4']]},
+pack:{t:'Головна задача',v:[['Швидкий догляд',1800,'Мийка кузова, прибирання салону. Від 1 800 грн, ~4 год',4],['Комплекс + захист',4900,'Глибока хімчистка, полірування, віск або сілант. Від 4 900 грн, ~1 день',8],['Преміум кераміка',12500,'Двоетапне полірування, кераміка у 2 шари, антидощ. Від 12 500 грн, ~2 дні',16]]},
+extra:{t:'Точкові опції (можна кілька)',v:[['Полірування фар',900,'+900 грн, +1 год',1],['Антидощ на всі вікна',1100,'+1 100 грн, +1 год',1],['Озонування та усунення запахів',700,'+700 грн, +1 год',1],['Очищення та консервація шкіри',1400,'+1 400 грн, +2 год',2],['Мийка підкапотного простору',1000,'+1 000 грн, +1,5 год',1.5]]},
+state:{t:'Орієнтовний стан авто',v:[['Доглянуте',0,'+0%'],['Середнє забруднення',.1,'+10%'],['Складний стан / після зими',.2,'+20%']]}
+};
+const keys=Object.keys(D),sel={car:0,pack:1,extra:[],state:0};
+let step=0;
+$('#steps').innerHTML=keys.map(k=>`<fieldset hidden><legend tabindex="-1">${D[k].t}</legend><div class="opts">${D[k].v.map((o,i)=>`<label class="opt"><input type="${k=='extra'?'checkbox':'radio'}" name="${k}" value="${i}" ${sel[k]===i?'checked':''}><span><b>${o[0]}${k=='pack'&&i==1?'<span class="tag">Хіт</span>':''}</b><small>${o[2]}</small></span></label>`).join('')}</div></fieldset>`).join('');
+
+const fmt=n=>n.toLocaleString('uk-UA');
+const round=n=>Math.round(n/100)*100;
+// Антидощ уже входить у преміум-пакет, тому вдруге не рахується
+const included=i=>sel.pack==2&&i==1;
+function calc(){
+ const p=D.pack.v[sel.pack],ex=sel.extra.filter(i=>!included(i)).map(i=>D.extra.v[i]);
+ const total=(p[1]*D.car.v[sel.car][1]+ex.reduce((a,o)=>a+o[1],0))*(1+D.state.v[sel.state][1]);
+ const h=p[3]+ex.reduce((a,o)=>a+o[3],0);
+ return{price:`${fmt(round(total))} – ${fmt(round(total*1.1))} грн`,
+ time:`≈ ${fmt(h)} год`+(h>8?` (${Math.ceil(h/8)} робочі дні)`:h==8?' (1 робочий день)':''),
+ rows:[['Авто',D.car.v[sel.car][0]],['Пакет',p[0]],...sel.extra.map(i=>[D.extra.v[i][0],included(i)?'у пакеті':'+'+fmt(D.extra.v[i][1])+' грн']),['Стан',D.state.v[sel.state][0]]]};
+}
+function update(){
+ const c=calc();
+ $('#price').textContent=c.price;
+ $('#time').textContent='Час роботи: '+c.time;
+ $('#list').innerHTML=c.rows.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');
+}
+function show(n,focus){
+ step=n;
+ document.querySelectorAll('fieldset').forEach((f,i)=>{f.hidden=i!=n;f.classList.toggle('on',i==n)});
+ $('#count').textContent=`Крок ${n+1} / 4`;
+ $('#prog').setAttribute('aria-valuenow',n+1);
+ $('#prog i').style.width=(n+1)*25+'%';
+ $('#back').disabled=!n;
+ $('#next').textContent=n==3?'Зафіксувати ціну і записатись':'Далі';
+ if(focus){document.querySelectorAll('legend')[n].focus({preventScroll:true});$('#wizard').scrollIntoView({block:'start'})}
+}
+const wiz=$('#wizard');
+wiz.onchange=e=>{
+ const{name,value}=e.target;
+ sel[name]=name=='extra'?[...wiz.querySelectorAll('[name=extra]:checked')].map(x=>+x.value):+value;
+ update();
+};
+wiz.onsubmit=e=>e.preventDefault();
+$('#back').onclick=()=>show(step-1,true);
+const modal=$('#modal'),book=$('#book'),status=$('#status');
+const receipt=()=>{const c=calc();return['APEX Detailing: розрахунок',...c.rows.map(r=>r[0]+': '+r[1]),'Ціна: '+c.price,'Час: '+c.time].join('\n')};
+$('#next').onclick=()=>{
+ if(step<3)return show(step+1,true);
+ const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+ book.dt.min=d.toISOString().slice(0,10);
+ $('#receipt').textContent=receipt();status.textContent='';
+ modal.showModal();
+};
+$('[data-close]').onclick=()=>modal.close();
+modal.onclick=e=>{
+ if(e.target!==modal)return;
+ const r=modal.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+};
+book.onsubmit=e=>{
+ e.preventDefault();
+ const c=book.ct.value.trim();
+ const errs={
+  nm:book.nm.value.trim().length<2?'Вкажіть ім’я (щонайменше 2 літери).':'',
+  ct:/^(\+?38)?0\d{9}$/.test(c.replace(/[\s()-]/g,''))||/^@[a-z]\w{4,31}$/i.test(c)?'':'Введіть номер (0XXXXXXXXX) або нік у форматі @username.',
+  dt:!book.dt.value||book.dt.value<book.dt.min?'Оберіть сьогоднішній або пізніший день.':''
+ };
+ for(const k in errs){$('#e-'+k).textContent=errs[k];book[k].setAttribute('aria-invalid',!!errs[k])}
+ const bad=Object.keys(errs).find(k=>errs[k]);
+ if(bad){status.textContent='';book[bad].focus();return}
+ status.textContent=`Дякуємо, ${book.nm.value.trim()}! Демо-заявку прийнято. Насправді дані нікуди не надсилаються.`;
+};
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(receipt());status.textContent='Розрахунок скопійовано.'}
+ catch{getSelection().selectAllChildren($('#receipt'));status.textContent='Текст виділено, скопіюйте його вручну.'}
+};
+$('#toggle').onclick=e=>{const o=$('#sum').classList.toggle('open');e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'Згорнути':'Деталі'};
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>$('#sum').classList.toggle('off',!e.isIntersecting),{rootMargin:'0px 0px -25% 0px'}).observe($('#calc'));
+$('#tb').innerHTML=[['Мийка та салон','✓','✓','✓'],['Глибока хімчистка','—','✓','—'],['Полірування','—','✓','Двоетапне'],['Віск або сілант','—','✓','—'],['Кераміка, 2 шари','—','—','✓'],['Антидощ','Опція','Опція','✓'],['Час','~4 год','~1 день','~2 дні'],['Ціна від','1 800 грн','4 900 грн','12 500 грн']].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+update();show(0);
+</script>
+</body>
+</html>
